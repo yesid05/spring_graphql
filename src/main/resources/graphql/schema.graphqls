@@ -1,0 +1,18 @@
+enum Category {
+    PUBLIC
+    PRIVATE
+}
+
+type Author{
+    id: ID!
+    name: String!
+    post: [Post]
+}
+
+type Post{
+    id: ID!
+    title: String!
+    text: String!
+    category: Category
+    author: Author
+}
