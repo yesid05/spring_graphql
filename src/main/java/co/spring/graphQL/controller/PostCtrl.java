@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
+import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
 import co.spring.graphQL.entity.bo.Category;
@@ -16,18 +17,22 @@ public class PostCtrl {
     @Autowired
     private PostServ postServ;
 
+    @QueryMapping
     public List<Post> getListPost(){
         return postServ.getListPost();
     }
 
+    @QueryMapping(value = "findPostById")
     public Post findById(@Argument Integer id){
         return postServ.findById(id);
     }
 
+    @QueryMapping(value = "findPostByTitle")
     public Post findByTitle(@Argument String title){
         return postServ.findByTitle(title);
     }
 
+    @QueryMapping(value = "findPostByCategory")
     public List<Post> findByCategory(@Argument String category){   
 
         Category aCategory = Category.valueOf(category.toUpperCase());        
@@ -46,5 +51,5 @@ public class PostCtrl {
     public Post delete(int id){
         return postServ.delete(id);
     }
-    
+
 }

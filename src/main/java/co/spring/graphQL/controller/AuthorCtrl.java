@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
+import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.stereotype.Controller;
 
 import co.spring.graphQL.entity.bo.Author;
@@ -20,18 +22,22 @@ public class AuthorCtrl {
     @Autowired
     private PostServ postServ;
 
+    @QueryMapping
     public List<Author> getListAuthor(){
         return authorServ.getListAuthor();
     }
 
+    @QueryMapping(value = "findAuthorById")
     public Author findById(@Argument Integer id){
         return authorServ.findById(id);
     }
 
+    @QueryMapping(value = "findAuthorByName")
     public Author findByName(@Argument String name){
         return authorServ.findByName(name);
     }
 
+    @SchemaMapping(typeName = "Author", field = "post")
     public List<Post> findPostByAuthor(Author author){
         return postServ.findByAuthor(author);
     }

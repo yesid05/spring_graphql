@@ -16,3 +16,15 @@ type Post{
     category: Category
     author: Author
 }
+
+type Query {
+    getListPost: [Post!]!
+    findPostById(id: ID!): Post
+    findPostByTitle(title: String!): Post
+    findPostByCategory(category: Category!): [Post]
+
+    getListAuthor: [Author!]!
+    findAuthorById(id: ID!): Author
+    findAuthorByName(name: String!): Author
+
+}
