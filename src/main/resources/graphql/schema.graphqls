@@ -17,7 +17,21 @@ type Post{
     author: Author
 }
 
+input AuthorInput{
+    id: ID!
+    name: String!
+}
+
+input PostInput{
+    id: ID!
+    title: String!
+    text: String!
+    category: Category
+    author: ID!
+}
+
 type Query {
+
     getListPost: [Post!]!
     findPostById(id: ID!): Post
     findPostByTitle(title: String!): Post
