@@ -26,7 +26,7 @@ input PostInput{
     id: ID!
     title: String!
     text: String!
-    category: Category
+    category: Category!
     author: ID!
 }
 
@@ -40,5 +40,17 @@ type Query {
     getListAuthor: [Author!]!
     findAuthorById(id: ID!): Author
     findAuthorByName(name: String!): Author
+
+}
+
+type Mutation{
+
+    addAuthor(author: AuthorInput!): Author
+    updateAuthor(id: ID!, author: AuthorInput!): Author
+    deleteAuthor(id: ID!): Author
+
+    addPost(post: PostInput!): Post
+    updatePost(id: ID!,post: PostInput!): Post
+    deletePost(id: ID!): Post
 
 }

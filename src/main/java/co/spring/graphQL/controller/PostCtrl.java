@@ -4,11 +4,15 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
+import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
+import co.spring.graphQL.entity.bo.Author;
 import co.spring.graphQL.entity.bo.Category;
 import co.spring.graphQL.entity.bo.Post;
+import co.spring.graphQL.entity.dto.PostInput;
+import co.spring.graphQL.service.AuthorServ;
 import co.spring.graphQL.service.PostServ;
 
 @Controller
@@ -16,6 +20,9 @@ public class PostCtrl {
 
     @Autowired
     private PostServ postServ;
+
+    @Autowired
+    private AuthorServ authorServ;
 
     @QueryMapping
     public List<Post> getListPost(){
@@ -40,15 +47,24 @@ public class PostCtrl {
     
     }
 
-    public Post add(Post post){
-        return postServ.add(post);
+    @MutationMapping(value = "addPost")
+    public Post add(@Argument PostInput post){
+
+        Author author = authorServ.findById(post.author());
+        return postServ.add(new Post(post.id(), post.title(), post.text(), post.category(), author));
+
     }
 
-    public Post update(int id, Post post){
-        return postServ.update(id, post);
+    @MutationMapping(value = "updatePost")
+    public Post update(@Argument int id, @Argument PostInput post){
+        
+        Author author = authorServ.findById(post.author());
+        return postServ.update(id, new Post(post.id(), post.title(), post.text(), post.category(), author));
+
     }
 
-    public Post delete(int id){
+    @MutationMapping(value = "deletePost")
+    public Post delete(@Argument int id){
         return postServ.delete(id);
     }
 

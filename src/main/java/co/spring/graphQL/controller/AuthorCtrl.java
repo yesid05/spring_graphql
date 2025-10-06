@@ -4,12 +4,14 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
+import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.stereotype.Controller;
 
 import co.spring.graphQL.entity.bo.Author;
 import co.spring.graphQL.entity.bo.Post;
+import co.spring.graphQL.entity.dto.AuthorInput;
 import co.spring.graphQL.service.AuthorServ;
 import co.spring.graphQL.service.PostServ;
 
@@ -42,15 +44,18 @@ public class AuthorCtrl {
         return postServ.findByAuthor(author);
     }
 
-    public Author add(Author author){
-        return authorServ.add(author);
+    @MutationMapping(value = "addAuthor")
+    public Author add(@Argument AuthorInput author){
+        return authorServ.add(new Author(author.id(), author.name()));
     }
 
-    public Author update(int id, Author author){
-        return authorServ.update(id, author);
+    @MutationMapping(value = "updateAuthor")
+    public Author update(@Argument int id, @Argument AuthorInput author){
+        return authorServ.update(id, new Author(author.id(), author.name()));
     }
 
-    public Author delete(int id){
+    @MutationMapping(value = "deleteAuthor")
+    public Author delete(@Argument int id){
         return authorServ.delete(id);
     }
 
