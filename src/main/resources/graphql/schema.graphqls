@@ -54,3 +54,9 @@ type Mutation{
     deletePost(id: ID!): Post
 
 }
+
+type Subscription {
+
+    fetchPost: Post!
+
+}

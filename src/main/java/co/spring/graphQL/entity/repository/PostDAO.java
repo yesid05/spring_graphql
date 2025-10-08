@@ -1,5 +1,6 @@
 package co.spring.graphQL.entity.repository;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Repository;
 import co.spring.graphQL.entity.bo.Author;
 import co.spring.graphQL.entity.bo.Category;
 import co.spring.graphQL.entity.bo.Post;
+import reactor.core.publisher.Flux;
 
 @Repository
 public class PostDAO {
@@ -89,6 +91,11 @@ public class PostDAO {
             POST.remove(post);
 
         return post;
+    }
+
+    public Flux<Post> fetchPost() {
+        return Flux.fromIterable(POST)
+            .delayElements(Duration.ofSeconds(1));
     }
 
 }

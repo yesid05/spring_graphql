@@ -9,6 +9,7 @@ import co.spring.graphQL.entity.bo.Author;
 import co.spring.graphQL.entity.bo.Category;
 import co.spring.graphQL.entity.bo.Post;
 import co.spring.graphQL.entity.repository.PostDAO;
+import reactor.core.publisher.Flux;
 
 @Service
 public class PostServ {
@@ -46,6 +47,10 @@ public class PostServ {
 
     public Post delete(int id){
         return postDAO.delete(id);
+    }
+
+    public Flux<Post> fetchPost() {
+        return postDAO.fetchPost();
     }
 
 }

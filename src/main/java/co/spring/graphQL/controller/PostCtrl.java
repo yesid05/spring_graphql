@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.graphql.data.method.annotation.SubscriptionMapping;
 import org.springframework.stereotype.Controller;
 
 import co.spring.graphQL.entity.bo.Author;
@@ -14,6 +15,7 @@ import co.spring.graphQL.entity.bo.Post;
 import co.spring.graphQL.entity.dto.PostInput;
 import co.spring.graphQL.service.AuthorServ;
 import co.spring.graphQL.service.PostServ;
+import reactor.core.publisher.Flux;
 
 @Controller
 public class PostCtrl {
@@ -66,6 +68,16 @@ public class PostCtrl {
     @MutationMapping(value = "deletePost")
     public Post delete(@Argument int id){
         return postServ.delete(id);
+    }
+
+    @SubscriptionMapping(value = "fetchPost")
+    public Flux<Post> fetchPost(){
+
+        Flux<Post> fluxPost = postServ.fetchPost();
+        System.out.println("Post "+fluxPost.blockFirst().getTitle());
+
+        return fluxPost;
+
     }
 
 }
