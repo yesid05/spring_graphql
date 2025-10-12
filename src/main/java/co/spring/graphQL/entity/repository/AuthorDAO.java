@@ -3,9 +3,12 @@ package co.spring.graphQL.entity.repository;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.graphql.execution.ErrorType;
 import org.springframework.stereotype.Repository;
 
 import co.spring.graphQL.entity.bo.Author;
+import co.spring.graphQL.error.CreatedError;
+import co.spring.graphQL.error.NotFoundError;
 
 @Repository
 public class AuthorDAO {
@@ -19,6 +22,10 @@ public class AuthorDAO {
     }
 
     public List<Author> getListAuthor(){
+
+        if(AUTHOR.isEmpty())
+            throw new NotFoundError(ErrorType.NOT_FOUND.name(), "List author is empty", null);
+
         return AUTHOR;
     }
 
@@ -29,7 +36,7 @@ public class AuthorDAO {
                 (author) -> author.getId() == id
             )
             .findFirst()
-            .orElse(null);
+            .orElseThrow(() -> new NotFoundError(ErrorType.NOT_FOUND.name(),"Author for ("+id+") not found.",null));
     }
 
     public Author findByName(String name){
@@ -39,14 +46,14 @@ public class AuthorDAO {
                 (author) -> author.getName().equals(name)
             )
             .findFirst()
-            .orElse(null);
+            .orElseThrow(() -> new NotFoundError(ErrorType.NOT_FOUND.name(), "Author for ("+name+") not found", null));
     }
 
     public Author add(Author author){
         if(AUTHOR.add(author))
             return author;
         else
-            return null;
+            throw new CreatedError(ErrorType.BAD_REQUEST.name(), "Author created for "+author+" not created", null);
     }
 
     public Author update(int id, Author author){

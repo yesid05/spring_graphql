@@ -5,11 +5,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.graphql.execution.ErrorType;
 import org.springframework.stereotype.Repository;
 
 import co.spring.graphQL.entity.bo.Author;
 import co.spring.graphQL.entity.bo.Category;
 import co.spring.graphQL.entity.bo.Post;
+import co.spring.graphQL.error.CreatedError;
+import co.spring.graphQL.error.NotFoundError;
 import reactor.core.publisher.Flux;
 
 @Repository
@@ -32,6 +35,10 @@ public class PostDAO {
     }
 
     public List<Post> getListPost(){
+
+        if(POST.isEmpty())
+            throw new NotFoundError(ErrorType.NOT_FOUND.name(), "List post is empty", null);
+
         return POST;
     }
 
@@ -42,7 +49,7 @@ public class PostDAO {
                 (post) -> post.getId() == id
             )
             .findFirst()
-            .orElse(null);
+            .orElseThrow(() -> new NotFoundError(ErrorType.NOT_FOUND.name(), "Post for id ("+id+") not found", null));
     }
 
     public Post findByTitle(String title){
@@ -52,32 +59,44 @@ public class PostDAO {
                 (post) -> post.getTitle().equals(title)
             )
             .findFirst()
-            .orElse(null);
+            .orElseThrow(() -> new NotFoundError(ErrorType.NOT_FOUND.name(), "Post for title ("+title+") not found", null));
     }
 
     public List<Post> findByCategory(Category category){
-        return POST
+
+        List<Post> listPost = POST
             .stream()
             .filter(
                 (post) -> post.getCategory().name().equals(category.name())
             )
             .toList();
+
+        if(listPost.isEmpty())
+            throw new NotFoundError(ErrorType.NOT_FOUND.name(), "List post for "+category.name()+" is empty", null);
+        
+        return listPost;
     }
 
     public List<Post> findByAuthor(Author author){
-        return POST
+
+        List<Post> listPost = POST
             .stream()
             .filter(
                 (post) -> post.getAuthor().getId() == author.getId()
             )
             .toList();
+
+        if(listPost.isEmpty())
+            throw new NotFoundError(ErrorType.NOT_FOUND.name(), "List post for "+author+" is empty", null);
+
+        return listPost;
     }
 
     public Post add(Post post){
         if(POST.add(post))
             return post;
         else
-            return null;
+            throw new CreatedError(ErrorType.BAD_REQUEST.name(), "Post created for "+post+" not created", null);
     }    
 
     public Post update(int id,Post post){

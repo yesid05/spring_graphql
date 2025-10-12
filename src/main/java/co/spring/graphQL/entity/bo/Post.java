@@ -62,4 +62,12 @@ public class Post {
         this.author = author;
     }
 
+    @Override
+    public String toString() {
+        return "Post [id=" + id + ", title=" + title + ", text=" + text + ", category=" + category + ", author="
+                + author + "]";
+    }
+
+    
+
 }
