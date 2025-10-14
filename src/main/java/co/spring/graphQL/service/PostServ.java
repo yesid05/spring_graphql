@@ -1,7 +1,8 @@
 package co.spring.graphQL.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
-
+import graphql.schema.GraphQLScalarType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,8 +15,14 @@ import reactor.core.publisher.Flux;
 @Service
 public class PostServ {
 
+    private final GraphQLScalarType localDateTime;
+
     @Autowired
     private PostDAO postDAO;
+
+    PostServ(GraphQLScalarType localDateTime) {
+        this.localDateTime = localDateTime;
+    }
 
     public List<Post> getListPost(){
         return postDAO.getListPost();
@@ -35,6 +42,10 @@ public class PostServ {
 
     public List<Post> findByAuthor(Author author){
         return postDAO.findByAuthor(author);
+    }
+
+    public List<Post> findByPublicationDate(LocalDateTime localDateTime){
+        return postDAO.findByPublicationDate(localDateTime);
     }
 
     public Post add(Post post){

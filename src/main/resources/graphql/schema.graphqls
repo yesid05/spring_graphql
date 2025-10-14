@@ -1,3 +1,5 @@
+scalar LocalDateTime
+
 enum Category {
     PUBLIC
     PRIVATE
@@ -15,6 +17,7 @@ type Post{
     text: String!
     category: Category
     author: Author
+    publicationDate: LocalDateTime
 }
 
 input AuthorInput{
@@ -28,6 +31,7 @@ input PostInput{
     text: String!
     category: Category!
     author: ID!
+    publicationDate: LocalDateTime
 }
 
 type Query {
@@ -36,6 +40,7 @@ type Query {
     findPostById(id: ID!): Post
     findPostByTitle(title: String!): Post
     findPostByCategory(category: Category!): [Post]
+    findPostByPublicationDate(publicationDate: LocalDateTime): [Post]
 
     getListAuthor: [Author!]!
     findAuthorById(id: ID!): Author

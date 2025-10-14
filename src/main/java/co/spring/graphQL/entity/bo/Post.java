@@ -1,5 +1,7 @@
 package co.spring.graphQL.entity.bo;
 
+import java.time.LocalDateTime;
+
 public class Post {
 
     private int id;
@@ -12,14 +14,17 @@ public class Post {
 
     private Author author;
 
+    private LocalDateTime publicationDate;
+
     public Post(){}
 
-    public Post(int id, String title, String text, Category category, Author author) {
+    public Post(int id, String title, String text, Category category, Author author, LocalDateTime publicationDate) {
         this.id = id;
         this.title = title;
         this.text = text;
         this.category = category;
         this.author = author;
+        this.publicationDate = publicationDate;
     }
 
     public int getId() {
@@ -62,12 +67,31 @@ public class Post {
         this.author = author;
     }
 
+    public LocalDateTime getPublicationDate() {
+        return publicationDate;
+    }
+
+    public void setPublicationDate(LocalDateTime publicationDate) {
+        this.publicationDate = publicationDate;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        boolean isEquals = false;
+
+        if(obj instanceof LocalDateTime localDateTime){
+            if((localDateTime.getYear() == publicationDate.getYear()) && (localDateTime.getMonthValue() == publicationDate.getMonthValue()) && (localDateTime.getDayOfMonth() == publicationDate.getDayOfMonth()))
+                isEquals = true;
+        }
+
+        return isEquals;
+    }
+
     @Override
     public String toString() {
         return "Post [id=" + id + ", title=" + title + ", text=" + text + ", category=" + category + ", author="
-                + author + "]";
+                + author + ", publicationDate=" + publicationDate + "]";
     }
-
-    
 
 }

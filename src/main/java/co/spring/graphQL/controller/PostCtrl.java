@@ -1,5 +1,7 @@
 package co.spring.graphQL.controller;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,11 +51,16 @@ public class PostCtrl {
     
     }
 
+    @QueryMapping(value = "findPostByPublicationDate")
+    public List<Post> findByPublicationDate(@Argument LocalDateTime publicationDate){
+        return postServ.findByPublicationDate(publicationDate);
+    }
+
     @MutationMapping(value = "addPost")
     public Post add(@Argument PostInput post){
 
         Author author = authorServ.findById(post.author());
-        return postServ.add(new Post(post.id(), post.title(), post.text(), post.category(), author));
+        return postServ.add(new Post(post.id(), post.title(), post.text(), post.category(), author, post.publicationDate()));
 
     }
 
@@ -61,7 +68,7 @@ public class PostCtrl {
     public Post update(@Argument int id, @Argument PostInput post){
         
         Author author = authorServ.findById(post.author());
-        return postServ.update(id, new Post(post.id(), post.title(), post.text(), post.category(), author));
+        return postServ.update(id, new Post(post.id(), post.title(), post.text(), post.category(), author, post.publicationDate()));
 
     }
 

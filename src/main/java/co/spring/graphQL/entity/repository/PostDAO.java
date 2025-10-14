@@ -1,6 +1,7 @@
 package co.spring.graphQL.entity.repository;
 
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,11 +28,11 @@ public class PostDAO {
 
         this.authorDAO = authorDAO;
 
-        POST.add(new Post(1,"AI in health","Lorem Ipsum is simply dummy text of the printing and typesetting industry.",Category.PRIVATE,authorDAO.findById(1)));
+        POST.add(new Post(1,"AI in health","Lorem Ipsum is simply dummy text of the printing and typesetting industry.",Category.PRIVATE,authorDAO.findById(1),LocalDateTime.now()));
 
-        POST.add(new Post(2,"Java the best","Lorem Ipsum is simply dummy text of the printing and typesetting industry.",Category.PRIVATE,authorDAO.findById(1)));
+        POST.add(new Post(2,"Java the best","Lorem Ipsum is simply dummy text of the printing and typesetting industry.",Category.PRIVATE,authorDAO.findById(1),LocalDateTime.of(1994, 1, 5, 12, 30, 30)));
         
-        POST.add(new Post(3,"Python for IoT","Lorem Ipsum is simply dummy text of the printing and typesetting industry.",Category.PUBLIC,authorDAO.findById(2)));
+        POST.add(new Post(3,"Python for IoT","Lorem Ipsum is simply dummy text of the printing and typesetting industry.",Category.PUBLIC,authorDAO.findById(2),LocalDateTime.of(1994, 1, 5, 10, 30, 30)));
     }
 
     public List<Post> getListPost(){
@@ -89,6 +90,20 @@ public class PostDAO {
         if(listPost.isEmpty())
             throw new NotFoundError(ErrorType.NOT_FOUND.name(), "List post for "+author+" is empty", null);
 
+        return listPost;
+    }
+
+    public List<Post> findByPublicationDate(LocalDateTime localDateTime){
+        List<Post> listPost = POST
+            .stream()
+            .filter(
+                (post) -> post.equals(localDateTime)
+            )
+            .toList();
+
+        if(listPost.isEmpty())
+            throw new NotFoundError(ErrorType.NOT_FOUND.name(), "List post for "+localDateTime+" is empty", null);
+        
         return listPost;
     }
 
